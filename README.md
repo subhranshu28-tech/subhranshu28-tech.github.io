@@ -10,10 +10,13 @@ This repository contains the static site behind my portfolio. Everything — mar
 
 ## What's inside
 
-- A responsive, dark-themed landing page
-- Project showcase cards linking to the repositories
-- Tech-stack, about, and contact sections
-- Social preview metadata (Open Graph / Twitter cards)
+- A responsive, dark, editorial-style landing page with a blue/gold accent palette
+- Featured project cards and a compact list of smaller builds, all linking to their repositories
+- Hero portrait, current-project card, and a scrolling technology ticker
+- About, principles, toolbox, and contact sections
+- Scroll-reveal animation, active-section navigation, and a keyboard-friendly mobile menu
+- SEO metadata: canonical URL, Open Graph / Twitter cards, and JSON-LD (`Person`, `WebSite`, `ItemList`)
+- Reduced-motion support and a skip link for keyboard users
 - `.nojekyll` so GitHub Pages serves the files without Jekyll processing
 
 ## Run locally
@@ -44,7 +47,9 @@ subhranshu28-tech.github.io/
 
 - **Content:** edit the sections in `index.html`.
 - **Colors and spacing:** the design tokens are CSS custom properties at the top of the inline `<style>` block.
+- **Projects:** featured cards and the "more work" list are plain HTML; keep descriptions and links in sync with the repositories.
 - **Avatar / social image:** replace `assets/avatar.png`, keeping the same filename so the metadata and favicon continue to resolve.
+- **Fonts:** the page loads Inter, Space Grotesk, and JetBrains Mono from Google Fonts, with system fallbacks if the request fails.
 
 ## Deployment
 
