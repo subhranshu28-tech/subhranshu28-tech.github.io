@@ -1,0 +1,871 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Subhranshu — Full-stack &amp; AI Engineer</title>
+    <meta
+      name="description"
+      content="Subhranshu builds complete, runnable products across full-stack web, AI/data, mobile, and systems. Selected projects, stack, and links."
+    />
+    <meta name="theme-color" content="#070b14" />
+    <meta name="author" content="Subhranshu" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Subhranshu — Full-stack &amp; AI Engineer" />
+    <meta
+      property="og:description"
+      content="Complete, runnable products across full-stack web, AI/data, mobile, and systems."
+    />
+    <meta property="og:url" content="https://subhranshu28-tech.github.io/" />
+    <meta
+      property="og:image"
+      content="https://avatars.githubusercontent.com/u/211765189?v=4"
+    />
+    <meta name="twitter:card" content="summary" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232563eb'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='32' y='44' font-family='system-ui,sans-serif' font-size='36' font-weight='800' fill='%23fff' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E"
+    />
+    <style>
+      :root {
+        --bg: #070b14;
+        --panel: #0d1422;
+        --panel-2: #111a2c;
+        --line: #1e2a41;
+        --text: #e6edf7;
+        --muted: #93a4bf;
+        --brand: #3b82f6;
+        --brand-2: #22d3ee;
+        --ok: #34d399;
+        --radius: 16px;
+        --max: 1120px;
+        --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+          Helvetica, Arial, sans-serif;
+        --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 90px;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--font);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+      }
+      body::before {
+        content: "";
+        position: fixed;
+        inset: -20% -10% auto;
+        height: 70vh;
+        background:
+          radial-gradient(50% 60% at 20% 0%, rgba(37, 99, 235, 0.22), transparent 70%),
+          radial-gradient(45% 55% at 85% 10%, rgba(34, 211, 238, 0.14), transparent 70%);
+        pointer-events: none;
+        z-index: 0;
+      }
+      a {
+        color: inherit;
+      }
+      .skip {
+        position: absolute;
+        left: -999px;
+        top: 10px;
+        background: var(--brand);
+        color: #fff;
+        padding: 10px 16px;
+        border-radius: 8px;
+        z-index: 100;
+      }
+      .skip:focus {
+        left: 12px;
+      }
+      .wrap {
+        width: min(100% - 40px, var(--max));
+        margin-inline: auto;
+        position: relative;
+        z-index: 1;
+      }
+      /* nav */
+      header.nav {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        backdrop-filter: blur(14px);
+        background: rgba(7, 11, 20, 0.72);
+        border-bottom: 1px solid rgba(30, 42, 65, 0.7);
+      }
+      .nav-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 66px;
+      }
+      .brand {
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        text-decoration: none;
+        font-size: 1.1rem;
+      }
+      .brand span {
+        color: var(--brand-2);
+      }
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+        font-size: 0.92rem;
+        color: var(--muted);
+      }
+      .nav-links a {
+        text-decoration: none;
+        transition: color 0.15s;
+      }
+      .nav-links a:hover,
+      .nav-links a:focus-visible {
+        color: var(--text);
+      }
+      .nav-links .ghost {
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 8px 14px;
+        color: var(--text);
+        background: rgba(255, 255, 255, 0.02);
+      }
+      .nav-links .ghost:hover {
+        border-color: var(--brand);
+        background: rgba(59, 130, 246, 0.1);
+      }
+      /* hero */
+      .hero {
+        padding: 96px 0 64px;
+      }
+      .eyebrow {
+        font-family: var(--mono);
+        font-size: 0.78rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--brand-2);
+        margin: 0 0 18px;
+      }
+      h1 {
+        margin: 0;
+        font-size: clamp(2.6rem, 7vw, 4.6rem);
+        line-height: 1.04;
+        letter-spacing: -0.035em;
+        max-width: 16ch;
+      }
+      h1 .grad {
+        background: linear-gradient(100deg, #60a5fa, #22d3ee 60%, #a7f3d0);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .lede {
+        margin: 26px 0 0;
+        max-width: 62ch;
+        color: var(--muted);
+        font-size: clamp(1rem, 1.6vw, 1.15rem);
+      }
+      .cta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 32px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        text-decoration: none;
+        font-weight: 650;
+        font-size: 0.95rem;
+        padding: 12px 20px;
+        border-radius: 12px;
+        background: linear-gradient(180deg, #3b82f6, #2563eb);
+        color: #fff;
+        box-shadow: 0 10px 30px -12px rgba(37, 99, 235, 0.7);
+        transition: transform 0.15s, filter 0.15s;
+      }
+      .btn:hover {
+        transform: translateY(-1px);
+        filter: brightness(1.08);
+      }
+      .btn.ghost {
+        background: transparent;
+        border: 1px solid var(--line);
+        color: var(--text);
+        box-shadow: none;
+      }
+      .btn.ghost:hover {
+        border-color: var(--brand);
+        background: rgba(59, 130, 246, 0.08);
+      }
+      .meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 26px;
+        list-style: none;
+        padding: 0;
+        margin: 40px 0 0;
+        color: var(--muted);
+        font-size: 0.88rem;
+      }
+      .meta li::before {
+        content: "";
+        display: inline-block;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--ok);
+        margin-right: 9px;
+        vertical-align: 1px;
+      }
+      /* sections */
+      section {
+        padding: 56px 0;
+      }
+      h2 {
+        font-size: clamp(1.5rem, 3vw, 2rem);
+        letter-spacing: -0.02em;
+        margin: 0 0 8px;
+      }
+      .sub {
+        color: var(--muted);
+        margin: 0 0 32px;
+        max-width: 60ch;
+      }
+      /* project cards */
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+      .card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        padding: 22px;
+        background: linear-gradient(180deg, rgba(17, 26, 44, 0.9), rgba(13, 20, 34, 0.9));
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        transition: transform 0.18s, border-color 0.18s, box-shadow 0.18s;
+      }
+      .card:hover {
+        transform: translateY(-3px);
+        border-color: #2b3e5f;
+        box-shadow: 0 22px 50px -30px rgba(0, 0, 0, 0.9);
+      }
+      .card h3 {
+        margin: 0;
+        font-size: 1.08rem;
+        letter-spacing: -0.01em;
+      }
+      .card h3 a {
+        text-decoration: none;
+      }
+      .card h3 a:hover {
+        color: var(--brand-2);
+      }
+      .card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.92rem;
+        flex: 1;
+      }
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .tags li {
+        font-family: var(--mono);
+        font-size: 0.68rem;
+        letter-spacing: 0.02em;
+        color: #a9c1e8;
+        background: rgba(59, 130, 246, 0.1);
+        border: 1px solid rgba(59, 130, 246, 0.18);
+        padding: 3px 8px;
+        border-radius: 999px;
+      }
+      .links {
+        display: flex;
+        gap: 16px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        margin-top: 2px;
+      }
+      .links a {
+        text-decoration: none;
+        color: var(--brand-2);
+      }
+      .links a:hover {
+        text-decoration: underline;
+      }
+      .live {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 0.72rem;
+        font-family: var(--mono);
+        color: var(--ok);
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+      .live::before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--ok);
+        box-shadow: 0 0 10px var(--ok);
+      }
+      /* more list */
+      .more {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px 28px;
+        padding: 0;
+        list-style: none;
+      }
+      .more li {
+        display: flex;
+        justify-content: space-between;
+        gap: 18px;
+        padding: 12px 0;
+        border-bottom: 1px solid rgba(30, 42, 65, 0.7);
+        font-size: 0.92rem;
+      }
+      .more a {
+        font-weight: 650;
+        text-decoration: none;
+      }
+      .more a:hover {
+        color: var(--brand-2);
+      }
+      .more span {
+        color: var(--muted);
+        text-align: right;
+        font-family: var(--mono);
+        font-size: 0.72rem;
+        white-space: nowrap;
+      }
+      /* about */
+      .about-grid {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 40px;
+        align-items: start;
+      }
+      .about-grid p {
+        color: var(--muted);
+        margin: 0 0 16px;
+      }
+      .stack {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 0;
+        list-style: none;
+      }
+      .stack li {
+        font-size: 0.82rem;
+        border: 1px solid var(--line);
+        background: var(--panel);
+        padding: 7px 12px;
+        border-radius: 999px;
+      }
+      /* contact */
+      .contact {
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        padding: clamp(28px, 5vw, 52px);
+        background:
+          radial-gradient(60% 120% at 100% 0%, rgba(34, 211, 238, 0.1), transparent 60%),
+          linear-gradient(180deg, rgba(17, 26, 44, 0.9), rgba(10, 16, 28, 0.95));
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+      }
+      .contact h2 {
+        margin-bottom: 6px;
+      }
+      .contact p {
+        color: var(--muted);
+        margin: 0;
+        max-width: 46ch;
+      }
+      footer {
+        border-top: 1px solid rgba(30, 42, 65, 0.7);
+        padding: 28px 0 40px;
+        color: var(--muted);
+        font-size: 0.82rem;
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      footer a {
+        color: var(--muted);
+      }
+      /* reveal */
+      .reveal {
+        opacity: 0;
+        transform: translateY(14px);
+        transition: opacity 0.6s ease, transform 0.6s ease;
+      }
+      .reveal.in {
+        opacity: 1;
+        transform: none;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        .reveal {
+          opacity: 1;
+          transform: none;
+          transition: none;
+        }
+        .card,
+        .btn {
+          transition: none;
+        }
+      }
+      @media (max-width: 900px) {
+        .grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .about-grid {
+          grid-template-columns: 1fr;
+          gap: 24px;
+        }
+      }
+      @media (max-width: 620px) {
+        .hero {
+          padding: 64px 0 40px;
+        }
+        .grid,
+        .more {
+          grid-template-columns: 1fr;
+        }
+        .nav-links {
+          gap: 14px;
+        }
+        .nav-links .hide-sm {
+          display: none;
+        }
+      }
+      :focus-visible {
+        outline: 2px solid var(--brand-2);
+        outline-offset: 3px;
+        border-radius: 6px;
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="nav">
+      <div class="wrap nav-inner">
+        <a class="brand" href="#top">Subhranshu<span>.</span></a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#work">Work</a>
+          <a class="hide-sm" href="#about">About</a>
+          <a
+            class="ghost"
+            href="https://github.com/subhranshu28-tech"
+            target="_blank"
+            rel="noopener noreferrer"
+            >GitHub ↗</a
+          >
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero wrap" id="top">
+        <p class="eyebrow">Full-stack · AI/Data · Mobile · Systems</p>
+        <h1>I build complete,<br /><span class="grad">runnable products.</span></h1>
+        <p class="lede">
+          Full-stack &amp; AI engineer working with TypeScript, Python, and
+          Flutter. I care about clean structure, tests, and software that solves
+          a real problem — not just demos.
+        </p>
+        <div class="cta">
+          <a class="btn" href="#work">Selected work</a>
+          <a
+            class="btn ghost"
+            href="https://github.com/subhranshu28-tech"
+            target="_blank"
+            rel="noopener noreferrer"
+            >View GitHub</a
+          >
+        </div>
+        <ul class="meta">
+          <li>13 public projects</li>
+          <li>2 live demos</li>
+          <li>Open to collaboration</li>
+        </ul>
+      </section>
+
+      <section class="wrap reveal" id="work">
+        <h2>Selected work</h2>
+        <p class="sub">
+          A cross-section of what I build: product engineering, real-time
+          systems, backend infrastructure, data/AI, and mobile.
+        </p>
+
+        <div class="grid">
+          <article class="card">
+            <span class="live">Live demo</span>
+            <h3>
+              <a
+                href="https://github.com/subhranshu28-tech/Campus-Mind-AI"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Campus-Mind-AI</a
+              >
+            </h3>
+            <p>
+              Multi-tenant campus operations platform with timetabling,
+              attendance, exams, and ERP modules.
+            </p>
+            <ul class="tags">
+              <li>Python</li>
+              <li>Django</li>
+              <li>React</li>
+            </ul>
+            <div class="links">
+              <a
+                href="https://campusmind-app.vercel.app"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Live app ↗</a
+              >
+              <a
+                href="https://github.com/subhranshu28-tech/Campus-Mind-AI"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Code ↗</a
+              >
+            </div>
+          </article>
+
+          <article class="card">
+            <h3>
+              <a
+                href="https://github.com/subhranshu28-tech/novashop"
+                target="_blank"
+                rel="noopener noreferrer"
+                >novashop</a
+              >
+            </h3>
+            <p>
+              Dependency-free storefront with transactional checkout, stock
+              control, and a vanilla JS SPA.
+            </p>
+            <ul class="tags">
+              <li>Node.js</li>
+              <li>SQLite</li>
+              <li>JavaScript</li>
+            </ul>
+            <div class="links">
+              <a
+                href="https://github.com/subhranshu28-tech/novashop"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Code ↗</a
+              >
+            </div>
+          </article>
+
+          <article class="card">
+            <h3>
+              <a
+                href="https://github.com/subhranshu28-tech/pulseboard"
+                target="_blank"
+                rel="noopener noreferrer"
+                >pulseboard</a
+              >
+            </h3>
+            <p>
+              Real-time operations dashboard with SSE, SQLite time series, and
+              dependency-free SVG charts.
+            </p>
+            <ul class="tags">
+              <li>Node.js</li>
+              <li>SSE</li>
+              <li>SQLite</li>
+            </ul>
+            <div class="links">
+              <a
+                href="https://github.com/subhranshu28-tech/pulseboard"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Code ↗</a
+              >
+            </div>
+          </article>
+
+          <article class="card">
+            <h3>
+              <a
+                href="https://github.com/subhranshu28-tech/jobqueue"
+                target="_blank"
+                rel="noopener noreferrer"
+                >jobqueue</a
+              >
+            </h3>
+            <p>
+              Durable job queue with a worker pool, retries, backoff, dead
+              letters, and a CLI.
+            </p>
+            <ul class="tags">
+              <li>Node.js</li>
+              <li>SQLite</li>
+            </ul>
+            <div class="links">
+              <a
+                href="https://github.com/subhranshu28-tech/jobqueue"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Code ↗</a
+              >
+            </div>
+          </article>
+
+          <article class="card">
+            <h3>
+              <a
+                href="https://github.com/subhranshu28-tech/rag-lite"
+                target="_blank"
+                rel="noopener noreferrer"
+                >rag-lite</a
+              >
+            </h3>
+            <p>
+              Offline retrieval-augmented QA with chunking, TF-IDF, citations,
+              and an evaluation harness.
+            </p>
+            <ul class="tags">
+              <li>Python</li>
+              <li>NLP</li>
+              <li>RAG</li>
+            </ul>
+            <div class="links">
+              <a
+                href="https://github.com/subhranshu28-tech/rag-lite"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Code ↗</a
+              >
+            </div>
+          </article>
+
+          <article class="card">
+            <h3>
+              <a
+                href="https://github.com/subhranshu28-tech/expense-tracker-mobile"
+                target="_blank"
+                rel="noopener noreferrer"
+                >expense-tracker-mobile</a
+              >
+            </h3>
+            <p>
+              Cross-platform expense tracker with monthly totals, categories,
+              and local persistence.
+            </p>
+            <ul class="tags">
+              <li>React Native</li>
+              <li>Expo</li>
+            </ul>
+            <div class="links">
+              <a
+                href="https://github.com/subhranshu28-tech/expense-tracker-mobile"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Code ↗</a
+              >
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="wrap reveal" id="more">
+        <h2>More projects</h2>
+        <p class="sub">Utilities, experiments, and earlier builds.</p>
+        <ul class="more">
+          <li>
+            <a
+              href="https://github.com/subhranshu28-tech/linkforge"
+              target="_blank"
+              rel="noopener noreferrer"
+              >linkforge</a
+            >
+            <span>URL shortener · analytics</span>
+          </li>
+          <li>
+            <a
+              href="https://github.com/subhranshu28-tech/insight-pipeline"
+              target="_blank"
+              rel="noopener noreferrer"
+              >insight-pipeline</a
+            >
+            <span>CSV → SQLite ETL</span>
+          </li>
+          <li>
+            <a
+              href="https://github.com/subhranshu28-tech/ml-from-scratch"
+              target="_blank"
+              rel="noopener noreferrer"
+              >ml-from-scratch</a
+            >
+            <span>ML from first principles</span>
+          </li>
+          <li>
+            <a
+              href="https://github.com/subhranshu28-tech/fieldnotes-pwa"
+              target="_blank"
+              rel="noopener noreferrer"
+              >fieldnotes-pwa</a
+            >
+            <span>Offline-first notes</span>
+          </li>
+          <li>
+            <a
+              href="https://github.com/subhranshu28-tech/syswatch"
+              target="_blank"
+              rel="noopener noreferrer"
+              >syswatch</a
+            >
+            <span>Host monitoring CLI</span>
+          </li>
+          <li>
+            <a
+              href="https://github.com/subhranshu28-tech/Vexo"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Vexo</a
+            >
+            <span>Video downloader PWA</span>
+          </li>
+          <li>
+            <a
+              href="https://github.com/subhranshu28-tech/Ai"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Ai / Nova</a
+            >
+            <span>
+              <a
+                href="https://nova-admin-mjat.onrender.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Live admin ↗</a
+              >
+            </span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="wrap reveal" id="about">
+        <div class="about-grid">
+          <div>
+            <h2>About</h2>
+            <p>
+              I'm Subhranshu, a full-stack and AI engineer who likes the whole
+              path: data model, API, interface, tests, and deployment. My
+              projects tend to be self-contained and runnable with a short
+              README.
+            </p>
+            <p>
+              Recently I've been building campus software, real-time dashboards,
+              backend job infrastructure, and retrieval tools. I care about
+              clear boundaries, honest trade-offs, and code that someone else
+              can pick up.
+            </p>
+            <p>
+              Open to collaboration on developer tools, data products, and
+              practical AI apps.
+            </p>
+          </div>
+          <div>
+            <h3 style="margin: 0 0 14px; font-size: 0.95rem">Toolbox</h3>
+            <ul class="stack">
+              <li>TypeScript</li>
+              <li>JavaScript</li>
+              <li>Node.js</li>
+              <li>React</li>
+              <li>Python</li>
+              <li>Django</li>
+              <li>Flutter</li>
+              <li>React Native</li>
+              <li>SQLite</li>
+              <li>PostgreSQL</li>
+              <li>Docker</li>
+              <li>Linux</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap reveal" id="contact">
+        <div class="contact">
+          <div>
+            <h2>Let's build something useful.</h2>
+            <p>
+              The fastest way to reach me is GitHub. I'm happy to talk about
+              projects, collaboration, or interesting engineering problems.
+            </p>
+          </div>
+          <a
+            class="btn"
+            href="https://github.com/subhranshu28-tech"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Get in touch ↗</a
+          >
+        </div>
+      </section>
+    </main>
+
+    <footer class="wrap">
+      <span>© <span id="year">2026</span> Subhranshu</span>
+      <span>Built with plain HTML, CSS, and a little JavaScript.</span>
+    </footer>
+
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+      const items = document.querySelectorAll(".reveal");
+      if (!("IntersectionObserver" in window)) {
+        items.forEach((el) => el.classList.add("in"));
+      } else {
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("in");
+                io.unobserve(entry.target);
+              }
+            });
+          },
+          { rootMargin: "0px 0px -10% 0px", threshold: 0.05 }
+        );
+        items.forEach((el) => io.observe(el));
+      }
+    </script>
+  </body>
+</html>
