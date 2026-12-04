@@ -19,7 +19,7 @@
     <meta property="og:url" content="https://subhranshu28-tech.github.io/" />
     <meta
       property="og:image"
-      content="https://avatars.githubusercontent.com/u/211765189?v=4"
+      content="https://subhranshu28-tech.github.io/assets/avatar.png"
     />
     <meta name="twitter:card" content="summary" />
     <link
@@ -145,6 +145,47 @@
       /* hero */
       .hero {
         padding: 96px 0 64px;
+      }
+      .hero-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 260px;
+        align-items: center;
+        gap: 56px;
+      }
+      .avatar-wrap {
+        position: relative;
+        justify-self: end;
+        width: min(240px, 60vw);
+        aspect-ratio: 1;
+        isolation: isolate;
+      }
+      .avatar-wrap::before {
+        content: "";
+        position: absolute;
+        inset: -6%;
+        z-index: -1;
+        border-radius: 50%;
+        background: conic-gradient(
+          from 210deg,
+          rgba(59, 130, 246, 0.9),
+          rgba(34, 211, 238, 0.9),
+          rgba(52, 211, 153, 0.7),
+          rgba(59, 130, 246, 0.9)
+        );
+        filter: blur(24px);
+        opacity: 0.55;
+      }
+      .avatar {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 50%;
+        border: 3px solid rgba(34, 211, 238, 0.45);
+        background: var(--panel);
+        box-shadow:
+          0 0 0 1px rgba(148, 163, 184, 0.18),
+          0 30px 70px -30px rgba(34, 211, 238, 0.45);
       }
       .eyebrow {
         font-family: var(--mono);
@@ -452,6 +493,15 @@
           grid-template-columns: 1fr;
           gap: 24px;
         }
+        .hero-grid {
+          grid-template-columns: 1fr;
+          gap: 32px;
+        }
+        .avatar-wrap {
+          order: -1;
+          justify-self: start;
+          width: 140px;
+        }
       }
       @media (max-width: 620px) {
         .hero {
@@ -497,28 +547,43 @@
 
     <main id="main">
       <section class="hero wrap" id="top">
-        <p class="eyebrow">Full-stack · AI/Data · Mobile · Systems</p>
-        <h1>I build complete,<br /><span class="grad">runnable products.</span></h1>
-        <p class="lede">
-          Full-stack &amp; AI engineer working with TypeScript, Python, and
-          Flutter. I care about clean structure, tests, and software that solves
-          a real problem — not just demos.
-        </p>
-        <div class="cta">
-          <a class="btn" href="#work">Selected work</a>
-          <a
-            class="btn ghost"
-            href="https://github.com/subhranshu28-tech"
-            target="_blank"
-            rel="noopener noreferrer"
-            >View GitHub</a
-          >
+        <div class="hero-grid">
+          <div>
+            <p class="eyebrow">Full-stack · AI/Data · Mobile · Systems</p>
+            <h1>I build complete,<br /><span class="grad">runnable products.</span></h1>
+            <p class="lede">
+              Full-stack &amp; AI engineer working with TypeScript, Python, and
+              Flutter. I care about clean structure, tests, and software that
+              solves a real problem — not just demos.
+            </p>
+            <div class="cta">
+              <a class="btn" href="#work">Selected work</a>
+              <a
+                class="btn ghost"
+                href="https://github.com/subhranshu28-tech"
+                target="_blank"
+                rel="noopener noreferrer"
+                >View GitHub</a
+              >
+            </div>
+            <ul class="meta">
+              <li>13 public projects</li>
+              <li>2 live demos</li>
+              <li>Open to collaboration</li>
+            </ul>
+          </div>
+          <div class="avatar-wrap">
+            <img
+              class="avatar"
+              src="assets/avatar.png"
+              alt="Dragon artwork used as Subhranshu's profile picture"
+              width="480"
+              height="480"
+              loading="eager"
+              decoding="async"
+            />
+          </div>
         </div>
-        <ul class="meta">
-          <li>13 public projects</li>
-          <li>2 live demos</li>
-          <li>Open to collaboration</li>
-        </ul>
       </section>
 
       <section class="wrap reveal" id="work">
