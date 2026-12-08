@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://subhranshu28-tech.github.io/sitemap.xml

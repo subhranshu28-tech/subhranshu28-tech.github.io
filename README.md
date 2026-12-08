@@ -1,68 +1,119 @@
-# Portfolio
+# Subhranshu — Portfolio
 
-**The source for <https://subhranshu28-tech.github.io> — a single-file, dependency-free portfolio site.**
+A fast, accessible portfolio for a full-stack engineer. Built as a static site
+with plain HTML, CSS, and JavaScript — no framework, no build step, no runtime
+dependencies.
 
-![HTML](https://img.shields.io/badge/html-single%20file-E34F26?logo=html5&logoColor=white)
-![CSS](https://img.shields.io/badge/css-inline-1572B6?logo=css3&logoColor=white)
-![No build](https://img.shields.io/badge/build-none-2ea44f)
+**Live URL:** <https://subhranshu28-tech.github.io/>
 
-This repository contains the static site behind my portfolio. Everything — markup, styles, and interactions — lives in one `index.html`, with an avatar image in `assets/`. There is no framework, package manager, or build step: GitHub Pages serves the files directly.
+---
 
-## What's inside
+## What is inside
 
-- A responsive, dark, editorial-style landing page with a blue/gold accent palette
-- Featured project cards and a compact list of smaller builds, all linking to their repositories
-- Hero portrait, current-project card, and a scrolling technology ticker
-- About, principles, toolbox, and contact sections
-- Scroll-reveal animation, active-section navigation, and a keyboard-friendly mobile menu
-- SEO metadata: canonical URL, Open Graph / Twitter cards, and JSON-LD (`Person`, `WebSite`, `ItemList`)
-- Reduced-motion support and a skip link for keyboard users
-- `.nojekyll` so GitHub Pages serves the files without Jekyll processing
+| Path | Purpose |
+| --- | --- |
+| `index.html` | Page structure, copy, project cards, metadata |
+| `styles.css` | Design tokens, layout, components, responsive rules |
+| `app.js` | Theme, command palette, filters, case-study dialogs, clock, counters |
+| `assets/` | Avatar, favicon, social image, self-hosted fonts |
+| `manifest.webmanifest` | Installable web app metadata |
+| `robots.txt`, `sitemap.xml` | Search engine basics |
+
+### Features
+
+- Dark and light themes, remembered in `localStorage`
+- `⌘K` / `Ctrl+K` command palette with keyboard navigation
+- Accessible case-study dialogs for the four featured projects
+- Filterable project grid (All, Web, AI & data, Mobile, Systems)
+- Scroll reveal, animated counters, live IST clock, scroll progress
+- Self-hosted variable fonts; no external font or analytics requests
+- Responsive down to small phones, with `prefers-reduced-motion` support
+- SEO metadata, Person JSON-LD, Open Graph image, web manifest
+
+---
 
 ## Run locally
 
-Because the site is plain HTML, any static file server works:
+From this folder:
 
 ```bash
-# Python (already available in most environments)
 python3 -m http.server 8080
-
-# or Node
-npx serve .
 ```
 
-Then open <http://localhost:8080>. Opening `index.html` directly also works, though a local server better matches GitHub Pages behavior.
+Open <http://localhost:8080>. Any static server works — there is nothing to
+install or compile.
 
-## Project layout
+---
 
+## Deploy to GitHub Pages
+
+This site is designed to live at the root of the existing
+`subhranshu28-tech.github.io` repository.
+
+1. Copy these files into the repository root (replace the old `index.html`).
+2. Keep or add an empty `.nojekyll` file at the root.
+3. Commit and push to `main`.
+4. In **Settings → Pages**, publish from **Deploy from a branch** → `main` →
+   `/ (root)`.
+
+The absolute URLs in `index.html`, `robots.txt`, and `sitemap.xml` already point
+at `https://subhranshu28-tech.github.io/`. If you move to a custom domain, update
+those URLs plus the `canonical`, Open Graph, and JSON-LD values.
+
+---
+
+## Editing guide
+
+### Copy and sections
+
+All page copy lives in `index.html`. The four featured projects are the
+`<article class="feature">` blocks; the smaller projects are the
+`<a class="project-card">` blocks in `#project-grid`.
+
+### Case studies
+
+The full case-study content is the `cases` object near the bottom of `app.js`.
+Each entry has a title, subtitle, meta rows, brief, build notes, stack, links,
+and a note. The buttons in `index.html` reference it with
+`data-case="campus"`, `data-case="dropits"`, and so on.
+
+### Colours and type
+
+Design tokens are at the top of `styles.css` under `:root` (dark) and
+`[data-theme="light"]`. The accent is `--accent-solid: #c9f26f`; type is
+Bricolage Grotesque for display, Inter for body, JetBrains Mono for labels, and
+Instrument Serif for the italic accents.
+
+### Social image
+
+`assets/og.png` is rendered from `assets/og.svg`. To change the text, edit the
+SVG and re-render at 1200×630:
+
+```bash
+rsvg-convert -w 1200 -h 630 assets/og.svg -o assets/og.png
 ```
-subhranshu28-tech.github.io/
-├── index.html          # The entire site
-├── assets/avatar.png   # Avatar / social preview image
-├── .nojekyll           # Disable Jekyll on GitHub Pages
-└── README.md
-```
 
-## Editing
+### Fonts
 
-- **Content:** edit the sections in `index.html`.
-- **Colors and spacing:** the design tokens are CSS custom properties at the top of the inline `<style>` block.
-- **Projects:** featured cards and the "more work" list are plain HTML; keep descriptions and links in sync with the repositories.
-- **Avatar / social image:** replace `assets/avatar.png`, keeping the same filename so the metadata and favicon continue to resolve.
-- **Fonts:** the page loads Inter, Space Grotesk, and JetBrains Mono from Google Fonts, with system fallbacks if the request fails.
+The four font files in `assets/fonts/` are self-hosted and open source
+(Bricolage Grotesque, Instrument Serif, Inter, JetBrains Mono — SIL Open Font
+License). Keep the `@font-face` declarations at the top of `styles.css` in sync
+if you replace them.
 
-## Deployment
+---
 
-The site is deployed with **GitHub Pages** from the `main` branch root:
+## Notes
 
-1. Push changes to `main`.
-2. GitHub Pages serves `index.html` at <https://subhranshu28-tech.github.io>.
-3. The `.nojekyll` file keeps asset paths intact.
+- The avatar is loaded locally from `assets/avatar.png` (with a WebP version for
+  modern browsers).
+- The primary contact routes are WhatsApp and phone, with GitHub as the
+  developer-facing channel.
+- The QR code in the Dropits mock is decorative, generated deterministically in
+  `app.js`; it is not a live share link.
+- If you change the phone or WhatsApp number, update it in the contact section of
+  `index.html`, the JSON-LD `telephone` field, and the command-palette actions in
+  `app.js`.
 
-No CI, bundling, or environment variables are required.
+---
 
-## Notes and limitations
-
-- The site is intentionally framework-free, so larger content changes mean editing HTML directly.
-- Some images or badges may be loaded from third-party hosts; the page needs network access for those.
-- There is no automated test suite; verify changes in a browser at a couple of viewport sizes.
+Built and maintained by **Subhranshu**.

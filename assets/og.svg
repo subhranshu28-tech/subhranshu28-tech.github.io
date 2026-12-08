@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <radialGradient id="glow" cx="82%" cy="8%" r="60%">
+      <stop offset="0%" stop-color="#c9f26f" stop-opacity=".22"/>
+      <stop offset="55%" stop-color="#c9f26f" stop-opacity=".05"/>
+      <stop offset="100%" stop-color="#c9f26f" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="8%" cy="100%" r="45%">
+      <stop offset="0%" stop-color="#8fd8ff" stop-opacity=".12"/>
+      <stop offset="100%" stop-color="#8fd8ff" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse">
+      <path d="M60 0H0V60" fill="none" stroke="#eef3ef" stroke-opacity=".055" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="630" fill="#080b0b"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <rect width="1200" height="630" fill="url(#glow2)"/>
+  <rect x="28.5" y="28.5" width="1143" height="573" rx="22" fill="none" stroke="#eef3ef" stroke-opacity=".12"/>
+
+  <!-- mark -->
+  <rect x="72" y="60" width="46" height="46" rx="12" fill="#0d1210" stroke="#c9f26f" stroke-opacity=".32"/>
+  <path d="M84 94c3.2 2.4 6.8 3.6 10.6 3.6 5.4 0 8.9-2.8 8.9-6.9 0-3.7-2.3-5.7-7.6-7.5l-2.8-.9c-3.8-1.3-5.4-2.6-5.4-4.8 0-2.5 2.2-4.3 5.6-4.3 2.8 0 5.4.9 7.8 2.7" fill="none" stroke="#c9f26f" stroke-width="3.4" stroke-linecap="round"/>
+  <path d="M108 71 100 96" stroke="#eef3ef" stroke-width="3.4" stroke-linecap="round"/>
+
+  <text x="132" y="80" font-family="DejaVu Sans" font-size="16" font-weight="bold" fill="#eef3ef" letter-spacing="1.5">SUBHRANSHU</text>
+  <text x="132" y="99" font-family="DejaVu Sans Mono" font-size="9.5" fill="#728079" letter-spacing="2.2">FULL-STACK &amp; AI ENGINEER</text>
+
+  <!-- headline -->
+  <text x="72" y="268" font-family="DejaVu Sans" font-size="82" font-weight="bold" fill="#eef3ef" letter-spacing="-4">I build complete</text>
+  <text x="72" y="352" font-family="DejaVu Sans" font-size="82" font-weight="bold" fill="#eef3ef" letter-spacing="-4">products that</text>
+  <text x="72" y="446" font-family="DejaVu Serif" font-size="94" font-style="italic" fill="#c9f26f" letter-spacing="-2">ship.</text>
+
+  <text x="76" y="505" font-family="DejaVu Sans" font-size="19" fill="#a3afa8" letter-spacing=".2">From data model to deployed interface — TypeScript, Python, Flutter.</text>
+
+  <!-- terminal card -->
+  <g>
+    <rect x="838" y="214" width="292" height="230" rx="14" fill="#0b0f0e" stroke="#eef3ef" stroke-opacity=".15"/>
+    <path d="M838 244h292" stroke="#eef3ef" stroke-opacity=".1"/>
+    <circle cx="858" cy="230" r="4" fill="#ff6b5a"/>
+    <circle cx="872" cy="230" r="4" fill="#f5bf4f"/>
+    <circle cx="886" cy="230" r="4" fill="#6fcf7c"/>
+    <text x="852" y="278" font-family="DejaVu Sans Mono" font-size="12" fill="#c9f26f">const<tspan fill="#8fd8ff">&#160;engineer</tspan> = {</text>
+    <text x="868" y="303" font-family="DejaVu Sans Mono" font-size="12" fill="#9fb4ff">name<tspan fill="#eef3ef">:</tspan> <tspan fill="#f0c987">"Subhranshu"</tspan>,</text>
+    <text x="868" y="328" font-family="DejaVu Sans Mono" font-size="12" fill="#9fb4ff">role<tspan fill="#eef3ef">:</tspan> <tspan fill="#f0c987">"Full-stack"</tspan>,</text>
+    <text x="868" y="353" font-family="DejaVu Sans Mono" font-size="12" fill="#9fb4ff">base<tspan fill="#eef3ef">:</tspan> <tspan fill="#f0c987">"India · IST"</tspan>,</text>
+    <text x="868" y="378" font-family="DejaVu Sans Mono" font-size="12" fill="#9fb4ff">openTo<tspan fill="#eef3ef">:</tspan> <tspan fill="#f0c987">"work"</tspan>,</text>
+    <text x="852" y="407" font-family="DejaVu Sans Mono" font-size="12" fill="#c9f26f">} as const;</text>
+    <circle cx="856" cy="430" r="3" fill="#c9f26f"/>
+    <text x="866" y="434" font-family="DejaVu Sans Mono" font-size="9" fill="#728079" letter-spacing="1">BUILD PASSING</text>
+  </g>
+
+  <!-- footer -->
+  <path d="M72 552h1056" stroke="#eef3ef" stroke-opacity=".12"/>
+  <text x="72" y="590" font-family="DejaVu Sans Mono" font-size="12" fill="#c9f26f" letter-spacing=".4">github.com/subhranshu28-tech</text>
+  <text x="1128" y="590" text-anchor="end" font-family="DejaVu Sans Mono" font-size="11" fill="#a3afa8" letter-spacing="1">AVAILABLE FOR SELECT PROJECTS</text>
+  <circle cx="844" cy="586" r="4" fill="#c9f26f"/>
+</svg>
