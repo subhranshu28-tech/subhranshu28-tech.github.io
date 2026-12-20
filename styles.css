@@ -57,6 +57,7 @@
   --accent-2: #8fd8ff;
   --accent-3: #ff8a5b;
   --accent-4: #c9a7ff;
+  --accent-5: #f2b56b;
   --shadow: 0 30px 90px rgba(0, 0, 0, 0.38);
   --sans: "Bricolage Grotesque", "Inter", system-ui, sans-serif;
   --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -84,6 +85,7 @@
   --accent-2: #0b6d8c;
   --accent-3: #b44719;
   --accent-4: #6b4fa8;
+  --accent-5: #9a5a1f;
   --shadow: 0 30px 80px rgba(25, 32, 27, 0.14);
 }
 
@@ -980,6 +982,9 @@ p {
 .feature-media[data-accent="violet"] {
   --media-accent: var(--accent-4);
 }
+.feature-media[data-accent="amber"] {
+  --media-accent: var(--accent-5);
+}
 .feature:hover .feature-media {
   border-color: color-mix(in srgb, var(--media-accent) 34%, var(--line));
 }
@@ -1661,6 +1666,279 @@ p {
   background: #f5bf4f;
 }
 
+/* Morrow Coffee mock */
+.mock-morrow {
+  background: #f4ecdf;
+  color: #24140e;
+  border-color: rgba(36, 20, 14, 0.2);
+}
+.mock-morrow .mock-top {
+  background: #21120c;
+  border-bottom-color: rgba(255, 255, 255, 0.06);
+}
+.mock-morrow .mock-dots i {
+  background: #4a3327;
+}
+.mock-morrow .mock-url {
+  color: #b99d86;
+}
+.mock-morrow .mock-live {
+  color: #d8b99c;
+}
+.mock-morrow .mock-live i {
+  background: #e9975c;
+}
+.mock-body.morrow-body {
+  display: flex;
+  flex-direction: column;
+  background: radial-gradient(ellipse 62% 72% at 78% 42%, rgba(255, 251, 243, 0.96), transparent 64%),
+    linear-gradient(180deg, #f6efe4, #efe3d2);
+  color: #24140e;
+}
+.morrow-nav {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-bottom: 1px solid rgba(36, 20, 14, 0.08);
+  font-family: var(--sans);
+}
+.morrow-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: #24140e;
+}
+.morrow-mark i {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse 22% 44% at 52% 50%, #f6efe4 0 70%, transparent 74%), #c85c36;
+}
+.morrow-links {
+  margin-left: auto;
+  display: flex;
+  gap: 7px;
+  font-size: 5.6px;
+  letter-spacing: 0.01em;
+  color: #6c574a;
+}
+.morrow-bag {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-left: 3px;
+  padding: 3px 6px;
+  border-radius: 99px;
+  background: #24140e;
+  color: #f6efe4;
+  font-size: 5.4px;
+  font-weight: 600;
+}
+.morrow-bag b {
+  color: #f0b98a;
+  font-weight: 600;
+}
+.morrow-hero {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1.14fr 0.86fr;
+  align-items: center;
+  gap: 2px;
+  padding: 10px 8px 8px 14px;
+}
+.morrow-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.morrow-eyebrow {
+  margin-bottom: 6px;
+  font-family: var(--mono);
+  font-size: 4.6px;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: #b9552f;
+}
+.morrow-title {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(22px, 5.2cqw, 28px);
+  line-height: 0.9;
+  letter-spacing: -0.015em;
+  color: #24140e;
+}
+.mock-morrow {
+  container-type: inline-size;
+}
+.morrow-title em {
+  font-style: italic;
+  color: #c85c36;
+}
+.morrow-copy p {
+  max-width: 148px;
+  margin-top: 7px;
+  font-size: 6.1px;
+  line-height: 1.45;
+  color: #6c574a;
+}
+.morrow-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 9px;
+  padding: 4.5px 8px;
+  border-radius: 99px;
+  background: #24140e;
+  color: #f6efe4;
+  font-family: var(--sans);
+  font-size: 5.4px;
+  font-weight: 600;
+}
+.morrow-btn i {
+  font-style: normal;
+  color: #f0b98a;
+}
+.morrow-art {
+  position: relative;
+  align-self: stretch;
+  min-height: 100%;
+}
+.morrow-disc {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: 64%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 28%, #f1a878, #cd623a 52%, #9c3f22 100%);
+  box-shadow: 0 12px 22px rgba(120, 50, 22, 0.28);
+}
+.morrow-steam {
+  position: absolute;
+  z-index: 2;
+  left: 45%;
+  top: 28%;
+  width: 10px;
+  height: 13%;
+  border-left: 2px solid rgba(255, 250, 242, 0.7);
+  border-radius: 50%;
+  transform: rotate(8deg);
+}
+.morrow-steam.s2 {
+  left: 51%;
+  top: 29%;
+  height: 11%;
+  opacity: 0.65;
+  transform: rotate(-7deg);
+}
+.morrow-saucer {
+  position: absolute;
+  left: 50%;
+  top: 61%;
+  z-index: 3;
+  width: 90%;
+  height: 24px;
+  max-height: 17%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: linear-gradient(180deg, #fbf3e7, #d9c1a5);
+  box-shadow: 0 5px 9px rgba(36, 20, 14, 0.22), inset 0 -3px 4px rgba(160, 120, 80, 0.18);
+}
+.morrow-cup {
+  position: absolute;
+  left: 46%;
+  top: 48.5%;
+  z-index: 4;
+  width: 52%;
+  max-width: 78px;
+  aspect-ratio: 1.28;
+  transform: translate(-50%, -50%);
+  border-radius: 14% 14% 42% 42% / 12% 12% 34% 34%;
+  background: linear-gradient(to bottom, transparent 0 48%, #c85c36 48% 56%, transparent 56% 68%, #c85c36 68% 75%, transparent 75%),
+    linear-gradient(115deg, #fffaf2 8%, #ecd8c0 88%);
+  box-shadow: inset -7px -4px 10px rgba(120, 80, 40, 0.14), 0 5px 10px rgba(36, 20, 14, 0.22);
+}
+.morrow-cup::before {
+  content: "";
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: -7%;
+  height: 22%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 46% 46%, #6e3d24 0 38%, #2e160c 62%, #1f0e07 100%);
+  box-shadow: 0 0 0 2.5px #f3e3cc, inset 0 2px 3px rgba(255, 255, 255, 0.12);
+}
+.morrow-cup::after {
+  content: "";
+  position: absolute;
+  right: -24%;
+  top: 26%;
+  width: 30%;
+  height: 40%;
+  border: 4px solid #ecd8c0;
+  border-left: 0;
+  border-radius: 0 60% 60% 0 / 0 50% 50% 0;
+  box-shadow: inset -1px 0 0 rgba(160, 120, 80, 0.2);
+}
+.morrow-bean {
+  position: absolute;
+  z-index: 5;
+  width: 13px;
+  height: 8px;
+  border-radius: 50%;
+  background: #f8ead6;
+  box-shadow: inset 0 0 0 1px rgba(36, 20, 14, 0.14), 0 3px 5px rgba(36, 20, 14, 0.18);
+}
+.morrow-bean::after {
+  content: "";
+  position: absolute;
+  inset: 45% 12%;
+  border-top: 1px solid rgba(36, 20, 14, 0.45);
+  border-radius: 50%;
+  transform: rotate(-18deg);
+}
+.morrow-bean.b1 {
+  right: 6%;
+  top: 24%;
+  transform: rotate(28deg);
+}
+.morrow-bean.b2 {
+  left: 2%;
+  bottom: 22%;
+  width: 11px;
+  height: 7px;
+  background: #f0b98a;
+  transform: rotate(-32deg);
+}
+.morrow-ticker {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 12px;
+  background: #24140e;
+  color: #f1d6b8;
+  font-family: var(--mono);
+  font-size: 4.9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.morrow-ticker i {
+  font-style: normal;
+  font-size: 5.4px;
+  color: #c85c36;
+}
+
 /* Feature body */
 .feature-kicker {
   display: flex;
@@ -1697,6 +1975,19 @@ p {
   height: 4px;
   border-radius: 50%;
   background: var(--accent-solid);
+}
+.tag-amber {
+  border-color: color-mix(in srgb, #e7ae6c 34%, transparent);
+  color: #edbd83;
+}
+.tag-amber i {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #f2b56b;
+}
+[data-theme="light"] .tag-amber {
+  color: #8f5018;
 }
 .feature-year {
   margin-left: auto;

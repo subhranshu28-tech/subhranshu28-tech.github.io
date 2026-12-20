@@ -258,6 +258,7 @@
   const typed = $("#typed-line");
   const phrases = [
     "currently building Campus-Mind-AI",
+    "shipped Morrow Coffee Roasters",
     "open to select projects",
     "shipping small, then shipping again",
     "writing tests before the demo",
@@ -398,6 +399,31 @@
         ["Read the source", "https://github.com/subhranshu28-tech/pulseboard"],
       ],
       note: "Open source · no charting library",
+    },
+    morrow: {
+      title: "Morrow Coffee Roasters",
+      serif: "Slow coffee, lively web.",
+      tag: "Live site",
+      year: "2026",
+      subtitle: "A 3D-animated, scroll-driven website for a fictional small-batch roastery.",
+      meta: [
+        ["Role", "Brand, design & front-end"],
+        ["Surface", "Interactive 3D website"],
+        ["Build", "React + Three.js + GSAP"],
+      ],
+      brief:
+        "The brief was self-set: build an original coffee-roastery site that feels warmer and more tactile than a template. It had to open with a hero object worth playing with, carry a full café story below it, stay quick to load, and never leave a blank hole if WebGL is unavailable.",
+      built: [
+        "Modelled the cup, saucer, floating beans and lighting procedurally in Three.js — no model downloads — and wired drag-to-spin with inertia, hover tilt and touch support.",
+        "Layered GSAP ScrollTrigger and Lenis for a pinned hero, sticky craft cards and restrained reveals, with a reduced-motion path that renders everything statically.",
+        "Built the surrounding site end to end: tabbed menu with cursor-following previews, single-origin roast cards, a coffee-club pricing toggle, gallery, live open/closed status and a working demo bag drawer.",
+        "Kept the 3D scene in a lazy-loaded chunk behind an error boundary and context-loss handler, with a hand-drawn CSS fallback cup and separate vendor chunks for three.js and motion.",
+      ],
+      stack: ["React 19", "TypeScript", "Vite", "Three.js", "React Three Fiber", "GSAP", "Lenis", "CSS"],
+      links: [
+        ["Open live site", "https://subhranshu28-tech.github.io/kiln-coffee/"],
+      ],
+      note: "Self-initiated concept · original brand, copy and 3D scene",
     },
   };
 
@@ -581,6 +607,12 @@
           hint: "↗",
           icon: "external",
           run: () => openExternal("https://github.com/subhranshu28-tech/pulseboard"),
+        },
+        {
+          label: "Morrow Coffee Roasters — live site",
+          hint: "↗",
+          icon: "external",
+          run: () => openExternal("https://subhranshu28-tech.github.io/kiln-coffee/"),
         },
       ],
     },

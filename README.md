@@ -23,7 +23,7 @@ dependencies.
 
 - Dark and light themes, remembered in `localStorage`
 - `⌘K` / `Ctrl+K` command palette with keyboard navigation
-- Accessible case-study dialogs for the four featured projects
+- Accessible case-study dialogs for the five featured projects
 - Filterable project grid (All, Web, AI & data, Mobile, Systems)
 - Scroll reveal, animated counters, live IST clock, scroll progress
 - Self-hosted variable fonts; no external font or analytics requests
@@ -66,7 +66,7 @@ those URLs plus the `canonical`, Open Graph, and JSON-LD values.
 
 ### Copy and sections
 
-All page copy lives in `index.html`. The four featured projects are the
+All page copy lives in `index.html`. The five featured projects are the
 `<article class="feature">` blocks; the smaller projects are the
 `<a class="project-card">` blocks in `#project-grid`.
 
